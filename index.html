@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <!-- Google Fonts: 日本語フォントを読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome: アイコン用CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- リセットCSS & ベーススタイル --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f0f4f8; /* 薄いグレーブルーの背景 */
+            color: #333;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- レイアウトユーティリティ --- */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #1e3a8a; /* 濃い青 */
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #3b82f6; /* 明るい青 */
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- ヘッダー --- */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            height: 70px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- ヒーローセクション（自己紹介） --- */
+        #hero {
+            margin-top: 70px; /* ヘッダーの高さ分 */
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .profile-icon-box {
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 4px solid #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 4rem;
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .profile-affiliation {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* --- ガクチカセクション --- */
+        #gakuchika {
+            padding: 80px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 50px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .strength-highlight {
+            background-color: #eff6ff;
+            border-left: 5px solid #3b82f6;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .strength-icon {
+            font-size: 2rem;
+            color: #3b82f6;
+        }
+
+        .strength-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1e3a8a;
+        }
+
+        .gakuchika-text p {
+            margin-bottom: 1.5em;
+            text-align: justify;
+        }
+
+        .gakuchika-text p:last-child {
+            margin-bottom: 0;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        /* --- フッター --- */
+        footer {
+            background-color: #1e293b; /* ダークグレー */
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- レスポンシブ対応 --- */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .profile-name {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .strength-highlight {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-code"></i> My Portfolio
+            </a>
+        </div>
+    </header>
+
+    <!-- 自己紹介エリア -->
+    <section id="hero">
+        <div class="container">
+            <!-- 画像の代わりにアイコンを使用 -->
+            <div class="profile-icon-box">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <h1 class="profile-name">加藤 遼真</h1>
+            <p class="profile-affiliation">
+                <i class="fa-solid fa-graduation-cap"></i> ○○大学 情報理工学部 3年
+            </p>
+        </div>
+    </section>
+
+    <!-- ガクチカ（学生時代に力を入れたこと） -->
+    <section id="gakuchika">
+        <div class="container">
+            <h2 class="section-title">学生時代に力を入れたこと</h2>
+            
+            <div class="card">
+                <!-- キャッチコピーエリア -->
+                <div class="strength-highlight">
+                    <i class="fa-solid fa-fire strength-icon"></i>
+                    <div>
+                        <div class="strength-title">私の強み：逆境を成長に変える「粘り強さ」</div>
+                    </div>
+                </div>
+
+                <!-- 本文エリア -->
+                <div class="gakuchika-text">
+                    <p>
+                        高校時代、ホッケー部に所属していましたが、練習中の事故で手首を骨折し、全体練習に参加できない事態に陥りました。
+                    </p>
+                    <p>
+                        しかし、私はこの期間を好機と捉え、今できることに注力しました。具体的には、片手でのドリブル練習を毎日徹底し、走り込みによるフィジカル強化にも励みました。
+                    </p>
+                    <p>
+                        その結果、復帰後は片手でのボール制御が武器となり、対人プレーで相手を容易にかわせるようになりました。また、基礎体力が向上し、校内マラソン大会では20位に入賞しました。
+                    </p>
+                    <p>
+                        この経験から、困難な状況でも現状を嘆かず、諦めずに努力を継続する重要性を学びました。貴社でもこの粘り強さを活かし、困難な課題にも前向きに立ち向かいます。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Ryoma Kato. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
