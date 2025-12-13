@@ -272,6 +272,16 @@
             gap: 8px;
         }
 
+        /* 画像用のスタイル追加 */
+        .gakuchika-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
         /* --- Footer --- */
         footer {
             background-color: var(--primary-color);
@@ -372,6 +382,10 @@
                     <h3>逆境を成長に変える「粘り強さ」</h3>
                 </div>
                 <div class="gakuchika-body">
+                    <!-- 画像のリンクをWikimedia Commonsの確実なフィールドホッケー画像に差し替え -->
+                    <!-- ※お手持ちの画像を使う場合は、src="あなたの画像ファイル名.jpg" に書き換えてください -->
+                    <img src="hockey.jpg" alt="Field Hockey Match" class="gakuchika-image">
+                    
                     <div class="gakuchika-text">
                         <p>
                             私の最大の強みは、どんな状況でも諦めずに取り組む<span class="highlight">「粘り強さ」</span>です。
