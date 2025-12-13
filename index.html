@@ -6,20 +6,22 @@
     <title>My Portfolio</title>
     <!-- FontAwesome CDN for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Noto Sans JP -->
+    <!-- Google Fonts: Noto Sans JP & Roboto Mono (For Tech feel) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
     
     <style>
         /* --- CSS Variables & Reset --- */
         :root {
-            --primary-color: #0056b3;    /* 深い青：信頼感 */
-            --accent-color: #e3f2fd;     /* 薄い青：清潔感 */
-            --text-color: #333333;       /* 濃いグレー：可読性 */
-            --light-gray: #f8f9fa;       /* 背景用グレー */
+            --primary-color: #0056b3;    /* 深い青 */
+            --tech-blue: #0a192f;        /* テック系の濃紺 */
+            --accent-color: #e3f2fd;     /* 薄い青 */
+            --text-color: #333333;       /* メインテキスト */
+            --code-color: #d63384;       /* コードっぽいアクセント色（ピンク系） */
+            --light-gray: #f8f9fa;       
             --white: #ffffff;
-            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --card-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
             --transition: all 0.3s ease;
         }
 
@@ -30,18 +32,23 @@
         }
 
         body {
+            /* ベースは読みやすいゴシック体 */
             font-family: 'Noto Sans JP', sans-serif;
             color: var(--text-color);
             line-height: 1.8;
-            /* 背景変更：デジタルグリッドパターン */
-            background-color: #f0f8ff;
+            
+            /* 背景変更：より精密なエンジニア風グリッド */
+            background-color: #f4f7f9;
             background-image: 
-                linear-gradient(rgba(0, 86, 179, 0.07) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 86, 179, 0.07) 1px, transparent 1px),
-                linear-gradient(rgba(0, 86, 179, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 86, 179, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
-            background-position: -1px -1px;
+                linear-gradient(#cbd5e1 1px, transparent 1px),
+                linear-gradient(90deg, #cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px; /* 細かいグリッドで設計図っぽさを演出 */
+            background-position: center top;
+        }
+
+        /* 英数字や見出しを等幅フォントにして「コード感」を出す */
+        h1, h2, h3, .profile-title, .skill-tag, nav a, .logo {
+            font-family: 'Roboto Mono', monospace; 
         }
 
         a {
@@ -55,69 +62,111 @@
 
         /* --- Header --- */
         header {
-            background-color: var(--white);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             padding: 1rem 5%;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 1px solid #e1e4e8;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--primary-color);
             display: flex;
             align-items: center;
             gap: 10px;
         }
+        
+        /* ターミナルのカーソル点滅アニメーション */
+        .logo::after {
+            content: '_';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
 
         nav ul {
             display: flex;
-            gap: 20px;
+            gap: 25px;
         }
 
         nav a {
-            font-weight: 500;
-            color: var(--text-color);
+            font-weight: 600;
+            color: var(--tech-blue);
+            font-size: 0.95rem;
             transition: var(--transition);
+            position: relative;
         }
 
         nav a:hover {
             color: var(--primary-color);
         }
 
+        nav a::before {
+            content: './'; /* ディレクトリ階層っぽい装飾 */
+            color: var(--primary-color);
+            opacity: 0;
+            transition: var(--transition);
+            margin-right: 2px;
+        }
+
+        nav a:hover::before {
+            opacity: 1;
+        }
+
         /* --- Hero Section --- */
         .hero {
-            background: linear-gradient(135deg, var(--primary-color), #003d80);
+            /* 背景画像：Unsplashのテック系画像 + 濃紺オーバーレイでコンソール画面風に */
+            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.8)),
+                        url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            
             color: var(--white);
-            padding: 100px 5%;
+            padding: 140px 5%;
             text-align: center;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            border-bottom: 4px solid var(--primary-color);
         }
 
         .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            letter-spacing: 0.05em;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero h1 span {
+            color: #64ffda; /* ターミナルでよく見る明るいシアン色 */
         }
 
         .hero p {
+            font-family: 'Roboto Mono', monospace;
             font-size: 1.1rem;
-            opacity: 0.9;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         /* --- Container Layout --- */
         .container {
             max-width: 1000px;
-            margin: 0 auto;
-            padding: 80px 20px;
+            margin: -50px auto 0; /* ヒーローセクションに少し被せる */
+            padding: 0 20px 80px;
+            position: relative;
+            z-index: 10;
         }
 
         section {
@@ -128,109 +177,128 @@
             text-align: center;
             font-size: 2rem;
             margin-bottom: 40px;
-            color: var(--primary-color);
+            color: var(--tech-blue);
             position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
 
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 3px;
-            background-color: var(--primary-color);
-            margin: 15px auto 0;
+        /* タイトルの装飾をコンソール風に */
+        .section-title::before {
+            content: '>';
+            color: var(--primary-color);
+            font-weight: 700;
         }
 
         /* --- About Section --- */
         .about-card {
             background: var(--white);
-            border-radius: 12px;
-            padding: 40px;
+            border-radius: 8px; /* 角丸を少し小さくしてシャープに */
+            padding: 50px;
             box-shadow: var(--card-shadow);
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
+            border-top: 4px solid var(--primary-color); /* アクセントライン */
         }
 
         .avatar-placeholder {
             width: 120px;
             height: 120px;
-            background-color: var(--accent-color);
+            background-color: var(--light-gray);
+            border: 2px solid var(--primary-color); /* 枠線追加 */
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             color: var(--primary-color);
-            font-size: 3rem;
+            font-size: 3.5rem;
         }
 
         .profile-name {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             font-weight: 700;
             margin-bottom: 5px;
+            color: var(--tech-blue);
         }
 
         .profile-title {
             color: var(--primary-color);
-            font-weight: 500;
-            margin-bottom: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
             font-size: 1rem;
+            background: #eef2ff;
+            padding: 5px 15px;
+            border-radius: 20px;
         }
 
         .profile-info {
-            color: #666;
-            margin-bottom: 20px;
+            color: #555;
+            margin-bottom: 25px;
             font-size: 1.1rem;
+            width: 100%;
+            border-top: 1px dashed #ddd;
+            border-bottom: 1px dashed #ddd;
+            padding: 20px 0;
         }
 
         .profile-info span {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
         }
 
         .skills {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
-            margin-top: 20px;
+            margin-top: 10px;
         }
 
         .skill-tag {
-            background-color: var(--accent-color);
-            color: var(--primary-color);
+            background-color: var(--white);
+            color: var(--tech-blue);
+            border: 1px solid var(--primary-color);
             padding: 8px 16px;
-            border-radius: 20px;
+            border-radius: 4px; /* 四角く */
             font-size: 0.9rem;
-            font-weight: 500;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .skill-tag:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
         }
 
         /* --- Gakuchika Section --- */
         .gakuchika-content {
             background: var(--white);
-            border-radius: 12px;
+            border-radius: 8px;
             overflow: hidden;
             box-shadow: var(--card-shadow);
+            border: 1px solid #e1e4e8;
         }
 
         .gakuchika-header {
-            background-color: var(--primary-color);
+            background-color: var(--tech-blue); /* ヘッダーを濃紺に */
             color: var(--white);
             padding: 20px 30px;
             display: flex;
             align-items: center;
             gap: 15px;
-        }
-
-        .gakuchika-header i {
-            font-size: 1.5rem;
+            border-bottom: 1px solid #30363d;
         }
 
         .gakuchika-header h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
         }
 
         .gakuchika-body {
@@ -244,8 +312,9 @@
 
         /* Highlight logic for the text */
         .highlight {
-            background: linear-gradient(transparent 60%, var(--accent-color) 60%);
+            background: linear-gradient(transparent 65%, #fff59d 65%); /* マーカー色を黄色系に変更してより目立たせる */
             font-weight: 700;
+            padding: 0 2px;
         }
 
         .point-box {
@@ -258,41 +327,48 @@
         .point-item {
             flex: 1;
             min-width: 250px;
-            background-color: var(--light-gray);
+            background-color: #f1f5f9;
             padding: 20px;
-            border-radius: 8px;
+            border-radius: 6px;
             border-left: 4px solid var(--primary-color);
+            border: 1px solid #e2e8f0;
+            border-left-width: 4px;
         }
 
         .point-item h4 {
-            color: var(--primary-color);
+            color: var(--tech-blue);
             margin-bottom: 10px;
             display: flex;
             align-items: center;
             gap: 8px;
+            font-size: 1rem;
         }
 
-        /* 画像用のスタイル追加 */
+        /* 画像用のスタイル */
         .gakuchika-image {
             width: 100%;
             height: 250px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 6px;
             margin-bottom: 25px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
         }
 
         /* --- Footer --- */
         footer {
-            background-color: var(--primary-color);
+            background-color: var(--tech-blue);
             color: var(--white);
             text-align: center;
-            padding: 20px;
+            padding: 30px;
             margin-top: 40px;
+            font-family: 'Roboto Mono', monospace;
+            border-top: 1px solid rgba(255,255,255,0.1);
         }
 
         footer p {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
         }
 
         /* --- Responsive Design --- */
@@ -302,7 +378,7 @@
             }
             
             .container {
-                padding: 40px 20px;
+                padding: 0 20px 40px;
             }
 
             .about-card {
@@ -314,11 +390,11 @@
             }
             
             nav { 
-                display: none; /* Mobile menu omitted for simplicity as per single file request, typically would be hamburger */
+                display: none; 
             }
             
             .header-right {
-                display: none; /* Keeping it simple for the strict single file requirement */
+                display: none; 
             }
         }
     </style>
@@ -328,31 +404,31 @@
     <!-- Header -->
     <header>
         <div class="logo">
-            <i class="fa-solid fa-code"></i>
-            My Portfolio
+            <i class="fa-solid fa-terminal"></i>
+            My_Portfolio
         </div>
         <nav class="header-right">
             <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#gakuchika">Gakuchika</a></li>
+                <li><a href="#about">About_Me</a></li>
+                <li><a href="#gakuchika">My_Strength</a></li>
             </ul>
         </nav>
     </header>
 
     <!-- Hero Section -->
     <section class="hero">
-        <h1>Welcome to My Portfolio</h1>
-        <p>IT専攻 大学生のポートフォリオサイトへようこそ</p>
+        <h1>Hello, World!<span>_</span></h1>
+        <p>&lt; Welcome to Ryoma's Portfolio /&gt;</p>
     </section>
 
     <main class="container">
         <!-- About Section -->
         <section id="about">
-            <h2 class="section-title">About Me</h2>
+            <h2 class="section-title">01. About Me</h2>
             <div class="about-card">
                 <!-- CSS Avatar Placeholder -->
                 <div class="avatar-placeholder">
-                    <i class="fa-solid fa-user"></i>
+                    <i class="fa-solid fa-user-astronaut"></i>
                 </div>
                 
                 <h3 class="profile-name">加藤 遼真 (Ryoma Kato)</h3>
@@ -364,17 +440,17 @@
                 </div>
 
                 <div class="skills">
-                    <span class="skill-tag">HTML/CSS</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">基本情報技術者</span>
+                    <span class="skill-tag">&lt;HTML/CSS&gt;</span>
+                    <span class="skill-tag">&lt;JavaScript&gt;</span>
+                    <span class="skill-tag">&lt;Python&gt;</span>
+                    <span class="skill-tag">#FE_Exam</span>
                 </div>
             </div>
         </section>
 
         <!-- Gakuchika Section (Student Achievements) -->
         <section id="gakuchika">
-            <h2 class="section-title">Strength</h2>
+            <h2 class="section-title">02. Strength</h2>
             
             <div class="gakuchika-content">
                 <div class="gakuchika-header">
@@ -382,9 +458,6 @@
                     <h3>逆境を成長に変える「粘り強さ」</h3>
                 </div>
                 <div class="gakuchika-body">
-                    <!-- 画像のリンクをWikimedia Commonsの確実なフィールドホッケー画像に差し替え -->
-                    <!-- ※お手持ちの画像を使う場合は、src="あなたの画像ファイル名.jpg" に書き換えてください -->
-                    <img src="hockey.jpg" alt="Field Hockey Match" class="gakuchika-image">
                     
                     <div class="gakuchika-text">
                         <p>
@@ -405,12 +478,12 @@
                     <!-- Visual Summary Points -->
                     <div class="point-box">
                         <div class="point-item">
-                            <h4><i class="fa-solid fa-dumbbell"></i> 課題へのアプローチ</h4>
-                            <p>怪我で練習できない時間を嘆くのではなく、片手ドリブルや走り込みなど「今できる最善」を継続しました。</p>
+                            <h4><i class="fa-solid fa-bug"></i> Problem Solving</h4>
+                            <p>怪我で練習できない時間をバグ（障害）と捉えず、仕様変更の機会と捉え、片手ドリブルや走り込みなど「今できる最善」を継続しました。</p>
                         </div>
                         <div class="point-item">
-                            <h4><i class="fa-solid fa-chart-line"></i> 得られた成果</h4>
-                            <p>独自のプレースタイルの確立と、マラソン大会20位入賞という目に見える成果に繋げました。</p>
+                            <h4><i class="fa-solid fa-rocket"></i> Achievement</h4>
+                            <p>独自のプレースタイルの確立と、マラソン大会20位入賞という目に見える成果（アウトプット）に繋げました。</p>
                         </div>
                     </div>
                 </div>
